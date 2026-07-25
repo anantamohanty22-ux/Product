@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzeria Antonio Sorbillo | Via dei Tribunali 38, Napoli</title>
+  <meta name="description" content="La vera pizza napoletana nel cuore di Napoli in Via dei Tribunali, 38. Impasto lievitato 24 ore, forno a legna a 485°C e ingredienti DOP. Prenota un tavolo o ordina online.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark">
+
+  <!-- Pitch Mode Sales Banner (For User presenting to Antonio Sorbillo) -->
+  <div id="pitch-banner" class="pitch-banner">
+    <div class="pitch-banner-content">
+      <span class="pitch-badge"><i class="fa-solid fa-briefcase">Modalità Vendita (Pitch Mode)</i></span>
+      <span class="pitch-text" data-i18n="pitchBannerText">Dimostrazione per <strong>Antonio Sorbillo</strong> — Sito web ad alta conversione con Prenotazioni Dirette e Menu Multilingue.</span>
+    </div>
+    <div class="pitch-banner-actions">
+      <button id="open-pitch-modal-btn" class="btn btn-sm btn-gold"><i class="fa-solid fa-chart-line"></i> <span data-i18n="pitchHighlightsBtn">Perché Acquistare</span></button>
+      <button id="close-pitch-banner" class="pitch-close">&times;</button>
+    </div>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-info">
+        <span><i class="fa-solid fa-location-dot text-amber"></i> Via dei Tribunali, 38, 80138 Napoli NA</span>
+        <span class="divider">•</span>
+        <span><i class="fa-solid fa-clock text-amber"></i> <span data-i18n="topBarHours">Aperto oggi fino alle 00:00</span></span>
+      </div>
+      <div class="top-status">
+        <span class="live-pulse"></span>
+        <span class="live-text" data-i18n="topBarStatus">Attesa attuale: ~15 minuti</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="header sticky-header" id="navbar">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-fire-flame-curved"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Pizzeria Antonio Sorbillo</span>
+          <span class="logo-sub">Dal 1935 • Via dei Tribunali, Napoli</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#hero" class="nav-link active" data-i18n="navHome">Home</a>
+        <a href="#live-queue" class="nav-link" data-i18n="navWaitTime">Orari e Attesa</a>
+        <a href="#menu" class="nav-link" data-i18n="navMenu">Il Menù</a>
+        <a href="#story" class="nav-link" data-i18n="navStory">Tradizione</a>
+        <a href="#reviews" class="nav-link" data-i18n="navReviews">Recensioni (4.8★)</a>
+        <a href="#contact" class="nav-link" data-i18n="navContact">Contatti</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher">
+          <button id="lang-btn" class="lang-btn" aria-label="Cambia Lingua">
+            <span id="lang-flag">🇮🇹</span>
+            <span id="lang-code">IT</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="lang-dropdown" id="lang-dropdown">
+            <button data-lang="it" class="lang-option active">🇮🇹 Italiano</button>
+            <button data-lang="en" class="lang-option">🇬🇧 English</button>
+          </div>
+        </div>
+
+        <!-- Cart Button -->
+        <button id="open-cart-btn" class="cart-trigger-btn" aria-label="Carrello d'Acquisto">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+
+        <!-- Book Table CTA -->
+        <a href="#booking" class="btn btn-primary btn-glow btn-sm hide-mobile">
+          <i class="fa-solid fa-calendar-check"></i> <span data-i18n="btnBookTable">Prenota Tavolo</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Apri Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-bg-overlay"></div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="badge-group">
+          <span class="hero-badge amber-badge">
+            <i class="fa-solid fa-crown"></i> <span data-i18n="heroBadge1">Storica Pizzeria Napoletana</span>
+          </span>
+          <span class="hero-badge rating-badge">
+            <i class="fa-solid fa-star text-gold"></i> 4.8 (6.2K+ Google Reviews)
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          La Vera Pizza Napoletana <br>
+          <span class="gradient-text" data-i18n="heroTitleSub">Cotta nel Forno a Legna</span>
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          In Via dei Tribunali 38, l'arte centenaria dell'impasto ad alta digeribilità, Pomodoro San Marzano DOP e Mozzarella di Bufala di Campania.
+        </p>
+
+        <div class="hero-highlights">
+          <div class="highlight-item">
+            <i class="fa-solid fa-fire text-amber"></i>
+            <div>
+              <strong data-i18n="high1Title">Forno a 485°C</strong>
+              <span data-i18n="high1Sub">Cottura in 60 secondi</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <i class="fa-solid fa-wheat-awn text-amber"></i>
+            <div>
+              <strong data-i18n="high2Title">Lievitazione 24H</strong>
+              <span data-i18n="high2Sub">Digeribilità perfetta</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <i class="fa-solid fa-seedling text-amber"></i>
+            <div>
+              <strong data-i18n="high3Title">100% DOP & Bio</strong>
+              <span data-i18n="high3Sub">Prodotti locali campani</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-ctas">
+          <a href="#menu" class="btn btn-primary btn-lg btn-glow">
+            <i class="fa-solid fa-utensils"></i> <span data-i18n="btnViewMenu">Sfoglia il Menù</span>
+          </a>
+          <a href="#booking" class="btn btn-secondary btn-lg">
+            <i class="fa-solid fa-calendar-alt"></i> <span data-i18n="btnReserve">Prenota un Tavolo</span>
+          </a>
+          <button id="pitch-trigger-hero" class="btn btn-outline btn-lg text-gold">
+            <i class="fa-solid fa-presentation-screen"></i> <span data-i18n="btnPitchDemo">Demo Vendita</span>
+          </button>
+        </div>
+
+        <div class="hero-price-tag">
+          <span data-i18n="heroPriceLabel">Prezzo medio:</span> <strong>€10–20 per persona</strong>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-wrapper">
+          <img src="assets/hero_pizza.png" alt="Pizza Margherita Antonio Sorbillo" class="hero-main-img">
+          <div class="floating-card hero-badge-card top-right">
+            <div class="card-icon"><i class="fa-solid fa-award"></i></div>
+            <div class="card-text">
+              <strong data-i18n="floatingBadge1Title">Margherita Buonissima</strong>
+              <span>€8.50 • Il Classico di Napoli</span>
+            </div>
+          </div>
+          <div class="floating-card hero-badge-card bottom-left">
+            <div class="review-avatars">
+              <span class="avatar">👨‍🍳</span>
+              <span class="avatar">🍕</span>
+              <span class="avatar">🇮🇹</span>
+            </div>
+            <div class="card-text">
+              <strong>6,155+ Recensioni</strong>
+              <span>Google 4.8 ★★★★★</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Queue & Crowd Monitor Section -->
+  <section id="live-queue" class="live-queue-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag" data-i18n="tagQueue">Affluenza in Tempo Reale</span>
+        <h2 class="section-title" data-i18n="titleQueue">Pianifica la Tua Visita in Via dei Tribunali</h2>
+        <p class="section-sub" data-i18n="subQueue">Monitora l'attesa dal vivo ed evita le lunghe file con la prenotazione prioritaria.</p>
+      </div>
+
+      <div class="queue-card-grid">
+        <!-- Live Status Box -->
+        <div class="queue-status-box">
+          <div class="status-header">
+            <span class="status-indicator online"></span>
+            <strong data-i18n="statusLiveNow">Stato Attuale (LIVE):</strong>
+          </div>
+          <div class="status-main">
+            <h3 class="status-title" data-i18n="statusLessBusy">Meno affollato del solito</h3>
+            <div class="wait-time-display">
+              <span class="wait-number">15</span>
+              <span class="wait-unit" data-i18n="waitMinutes">minuti di attesa stimati</span>
+            </div>
+            <p class="status-note" data-i18n="statusSpend">Tempo medio di permanenza: 45 min – 1.5 ore</p>
+          </div>
+          <div class="status-actions">
+            <a href="#booking" class="btn btn-sm btn-primary w-100"><i class="fa-solid fa-bolt"></i> <span data-i18n="btnFastPass">Salta la Fila - Prenota Ora</span></a>
+          </div>
+        </div>
+
+        <!-- Interactive Hour Slider Widget -->
+        <div class="queue-interactive-box">
+          <h4 data-i18n="popularTimesTitle">Previsione Oraria Affluenza</h4>
+          <div class="day-tabs" id="day-tabs">
+            <button class="day-tab active" data-day="Mon">Lun</button>
+            <button class="day-tab" data-day="Tue">Mar</button>
+            <button class="day-tab" data-day="Wed">Mer</button>
+            <button class="day-tab" data-day="Thu">Gio</button>
+            <button class="day-tab" data-day="Fri">Ven</button>
+            <button class="day-tab" data-day="Sat">Sab</button>
+            <button class="day-tab" data-day="Sun">Dom</button>
+          </div>
+
+          <div class="hourly-bars" id="hourly-bars">
+            <!-- Dynamically populated via JS -->
+          </div>
+
+          <div class="time-range-info" id="time-range-info">
+            <span><i class="fa-solid fa-clock"></i> <strong id="selected-hour">20:00</strong>: <span id="selected-crowd-level">Picco di affluenza (~35 min attesa)</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="menu-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag" data-i18n="tagMenu">Il Menù Tradizionale</span>
+        <h2 class="section-title" data-i18n="titleMenu">Gusto Antico, Ingredienti di Prima Scelta</h2>
+        <p class="section-sub" data-i18n="subMenu">Seleziona una categoria o filtra per preferenze alimentari (Senza Glutine, Vegano, Popolari).</p>
+      </div>
+
+      <!-- Controls: Search & Category Filters -->
+      <div class="menu-controls">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="menu-search" placeholder="Cerca pizza, ingredienti, bevande..." aria-label="Cerca nel menu">
+          <button id="clear-search" class="clear-btn">&times;</button>
+        </div>
+
+        <!-- Filter Category Tabs -->
+        <div class="category-tabs" id="category-tabs">
+          <button class="cat-tab active" data-category="all" data-i18n="catAll">Tutto il Menù</button>
+          <button class="cat-tab" data-category="le-classiche" data-i18n="catClassics">Le Classiche</button>
+          <button class="cat-tab" data-category="le-speciali" data-i18n="catSpecials">Le Speciali</button>
+          <button class="cat-tab" data-category="senza-glutine" data-i18n="catGlutenFree">Senza Glutine</button>
+          <button class="cat-tab" data-category="bevande" data-i18n="catDrinks">Bevande & Dolci</button>
+        </div>
+
+        <!-- Dietary Chips -->
+        <div class="dietary-filters" id="dietary-filters">
+          <button class="diet-chip" data-filter="popular"><i class="fa-solid fa-fire text-amber"></i> <span data-i18n="chipPopular">I Più Popolari</span></button>
+          <button class="diet-chip" data-filter="vegan"><i class="fa-solid fa-leaf text-green"></i> <span data-i18n="chipVegan">Opzioni Vegane</span></button>
+          <button class="diet-chip" data-filter="gluten-free"><i class="fa-solid fa-wheat-awn-circle-exclamation"></i> <span data-i18n="chipGF">Gluten Free</span></button>
+        </div>
+      </div>
+
+      <!-- Menu Items Grid -->
+      <div class="menu-grid" id="menu-grid">
+        <!-- Dynamically rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Tradition & Heritage Story Section -->
+  <section id="story" class="story-section">
+    <div class="container story-container">
+      <div class="story-visual">
+        <div class="story-image-card">
+          <img src="assets/ambiance.png" alt="Interno Pizzeria Antonio Sorbillo Forno a Legna">
+          <div class="story-experience-badge">
+            <span class="exp-years">485°C</span>
+            <span class="exp-text">Forno Tradizionale a Legna</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-content">
+        <span class="section-tag" data-i18n="tagStory">Tradizione e Passione</span>
+        <h2 class="section-title" data-i18n="titleStory">Il Segreto della Pizza di Antonio Sorbillo</h2>
+        <p class="story-lead" data-i18n="leadStory">
+          Nel cuore di Via dei Tribunali 38, la famiglia Sorbillo tramanda da generazioni l'autentica ricetta della pizza napoletana stesa a mano.
+        </p>
+
+        <div class="story-tabs">
+          <div class="story-tab-header">
+            <button class="s-tab-btn active" data-story="impasto" data-i18n="sTab1">1. L'Impasto 24H</button>
+            <button class="s-tab-btn" data-story="forno" data-i18n="sTab2">2. Il Forno a Legna</button>
+            <button class="s-tab-btn" data-story="ingredienti" data-i18n="sTab3">3. Eccellenze DOP</button>
+          </div>
+
+          <div class="story-tab-content active" id="story-impasto">
+            <p data-i18n="storyImpastoText">Farina di grano tenero tipo 00 selezionata, acqua pura, pochissimo lievito di birra ed una maturazione lenta di 24 ore a temperatura controllata. Il risultato è un cornicione alto, alveolato e straordinariamente leggero.</p>
+          </div>
+
+          <div class="story-tab-content" id="story-forno">
+            <p data-i18n="storyFornoText">Il nostro forno in mattoni refrattari e legna di faggio raggiunge i 485°C. La cottura dura soli 60-90 secondi, creando la caratteristica maculatura a "pelle di leopardo" senza mai asciugare l'impasto.</p>
+          </div>
+
+          <div class="story-tab-content" id="story-ingredienti">
+            <p data-i18n="storyIngredientiText">Utilizziamo esclusivamente Pomodoro San Marzano DOP dell'Agro Sarnese-Nocerino, Mozzarella di Bufala Campana DOP, Basilico fresco di campo e Olio Extravergine d'Oliva spremuto a freddo.</p>
+          </div>
+        </div>
+
+        <div class="story-features-list">
+          <div class="s-feat"><i class="fa-solid fa-check-double text-amber"></i> <span data-i18n="sf1">Certificato di Tradizione Neapoletana</span></div>
+          <div class="s-feat"><i class="fa-solid fa-check-double text-amber"></i> <span data-i18n="sf2">Opzioni Gluten Free certificate in forno dedicato</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Reservation Section -->
+  <section id="booking" class="booking-section">
+    <div class="container">
+      <div class="booking-wrapper">
+        <div class="booking-info">
+          <span class="section-tag" data-i18n="tagBooking">Prenotazione online</span>
+          <h2 class="section-title" data-i18n="titleBooking">Assicurati il Tuo Tavolo senza Attesa</h2>
+          <p data-i18n="subBooking">Compila il modulo per riservare un tavolo interno o nell'area outdoor di Via dei Tribunali.</p>
+
+          <div class="booking-perks">
+            <div class="perk-item">
+              <i class="fa-solid fa-shield-halved text-gold"></i>
+              <div>
+                <strong data-i18n="perk1Title">Conferma Immediata</strong>
+                <span data-i18n="perk1Sub">Ricevi la conferma via SMS / Email</span>
+              </div>
+            </div>
+            <div class="perk-item">
+              <i class="fa-solid fa-chair text-gold"></i>
+              <div>
+                <strong data-i18n="perk2Title">Preferenza Posto</strong>
+                <span data-i18n="perk2Sub">Tavolo interno o Dehor all'aperto</span>
+              </div>
+            </div>
+            <div class="perk-item">
+              <i class="fa-solid fa-baby text-gold"></i>
+              <div>
+                <strong data-i18n="perk3Title">Seggioloni & Accessibilità</strong>
+                <span data-i18n="perk3Sub">Adatto a famiglie e gruppi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form-card">
+          <h3 data-i18n="formTitle">Modulo di Prenotazione</h3>
+          <form id="reservation-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="res-name" data-i18n="lblName">Nome e Cognome *</label>
+                <input type="text" id="res-name" required placeholder="Es. Marco Rossi" aria-label="Nome e Cognome">
+              </div>
+
+              <div class="form-group">
+                <label for="res-phone" data-i18n="lblPhone">Telefono / WhatsApp *</label>
+                <input type="tel" id="res-phone" required placeholder="+39 333 123 4567" aria-label="Telefono">
+              </div>
+
+              <div class="form-group">
+                <label for="res-date" data-i18n="lblDate">Data *</label>
+                <input type="date" id="res-date" required aria-label="Data prenotazione">
+              </div>
+
+              <div class="form-group">
+                <label for="res-time" data-i18n="lblTime">Orario *</label>
+                <select id="res-time" required aria-label="Orario prenotazione">
+                  <option value="">Seleziona orario</option>
+                  <option value="12:30">12:30 (Pranzo)</option>
+                  <option value="13:15">13:15 (Pranzo)</option>
+                  <option value="14:00">14:00 (Pranzo)</option>
+                  <option value="19:30">19:30 (Cena)</option>
+                  <option value="20:15">20:15 (Cena)</option>
+                  <option value="21:00">21:00 (Cena)</option>
+                  <option value="21:45">21:45 (Cena)</option>
+                  <option value="22:30">22:30 (Cena Tarda)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="res-guests" data-i18n="lblGuests">Numero Ospiti *</label>
+                <select id="res-guests" required aria-label="Numero persone">
+                  <option value="1">1 Persona</option>
+                  <option value="2" selected>2 Persone</option>
+                  <option value="3">3 Persone</option>
+                  <option value="4">4 Persone</option>
+                  <option value="5">5 Persone</option>
+                  <option value="6+">6+ Persone (Gruppo)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="res-seating" data-i18n="lblSeating">Preferenza Posizione</label>
+                <select id="res-seating" aria-label="Preferenza Posizione">
+                  <option value="Indoors">Sala Interna Climatizzata</option>
+                  <option value="Outdoors">Dehor Esterno su Via dei Tribunali</option>
+                  <option value="Oven">Vicino al Forno a Legna</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="res-notes" data-i18n="lblNotes">Note Speciali (Allergie, Seggiolone)</label>
+              <textarea id="res-notes" rows="2" placeholder="Es. 1 pizza senza glutine, seggiolone per bambino..." aria-label="Note speciali"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-glow w-100">
+              <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btnSubmitBooking">Conferma Prenotazione Tavolo</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google & Social Reviews Section -->
+  <section id="reviews" class="reviews-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag" data-i18n="tagReviews">Opinioni dei Clienti</span>
+        <h2 class="section-title" data-i18n="titleReviews">Oltre 6.155 Recensioni su Google (4.8 ★)</h2>
+        <p class="section-sub" data-i18n="subReviews">Scopri cosa dicono i nostri ospiti locali e turisti da tutto il mondo.</p>
+      </div>
+
+      <!-- Rating summary box -->
+      <div class="rating-summary-card">
+        <div class="score-box">
+          <div class="big-score">4.8</div>
+          <div class="stars">★★★★★</div>
+          <span class="total-reviews">6,155 Recensioni Google</span>
+        </div>
+
+        <div class="rating-bars">
+          <div class="r-bar-item"><span>5 ★</span><div class="bar-fill"><div class="fill" style="width: 88%;"></div></div><span>88%</span></div>
+          <div class="r-bar-item"><span>4 ★</span><div class="bar-fill"><div class="fill" style="width: 9%;"></div></div><span>9%</span></div>
+          <div class="r-bar-item"><span>3 ★</span><div class="bar-fill"><div class="fill" style="width: 2%;"></div></div><span>2%</span></div>
+        </div>
+
+        <div class="review-highlights-chips">
+          <span class="r-chip active" data-topic="all">Tutti gli argomenti</span>
+          <span class="r-chip" data-topic="margherita">Margherita</span>
+          <span class="r-chip" data-topic="impasto">Cornicione & Impasto</span>
+          <span class="r-chip" data-topic="prezzi">Rapporto Qualità/Prezzo</span>
+          <span class="r-chip" data-topic="servizio">Servizio</span>
+        </div>
+      </div>
+
+      <!-- Reviews Carousel/Grid -->
+      <div class="reviews-grid" id="reviews-grid">
+        <div class="review-card" data-topics="impasto margherita">
+          <div class="r-header">
+            <div class="r-author">
+              <div class="r-avatar">EB</div>
+              <div>
+                <strong>Eduard Brinster</strong>
+                <span class="r-source"><i class="fa-brands fa-google"></i> Google Review</span>
+              </div>
+            </div>
+            <div class="r-stars">★★★★★</div>
+          </div>
+          <p class="r-text">"La pizza era davvero straordinaria: cotta alla perfezione, ricca di sapore e facilmente una delle migliori che io abbia mai mangiato da molto tempo a Napoli!"</p>
+        </div>
+
+        <div class="review-card" data-topics="prezzi margherita">
+          <div class="r-header">
+            <div class="r-author">
+              <div class="r-avatar">KW</div>
+              <div>
+                <strong>Kamila Wdowik</strong>
+                <span class="r-source"><i class="fa-brands fa-google"></i> Google Review</span>
+              </div>
+            </div>
+            <div class="r-stars">★★★★★</div>
+          </div>
+          <p class="r-text">"Pasto dall'ottimo rapporto qualità-prezzo per l'eccellenza del cibo servito! Pomodoro San Marzano saporito e mozzarella filante deliziosa."</p>
+        </div>
+
+        <div class="review-card" data-topics="servizio impasto">
+          <div class="r-header">
+            <div class="r-author">
+              <div class="r-avatar">XV</div>
+              <div>
+                <strong>Xenon Valon</strong>
+                <span class="r-source"><i class="fa-brands fa-google"></i> Google Review</span>
+              </div>
+            </div>
+            <div class="r-stars">★★★★★</div>
+          </div>
+          <p class="r-text">"Ottima selezione di pizze gustose a prezzi fantastici con un servizio cordiale e veloce. La Diavola è assolutamente da provare!"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <span class="section-tag" data-i18n="tagContact">Dove Siamo</span>
+          <h2 class="section-title" data-i18n="titleContact">Vieni a Trovarci in Via dei Tribunali</h2>
+          
+          <div class="contact-details">
+            <div class="c-detail-item">
+              <i class="fa-solid fa-location-dot text-amber"></i>
+              <div>
+                <strong data-i18n="cAddressTitle">Indirizzo:</strong>
+                <p>Via dei Tribunali, 38, 80138 Napoli NA, Italia</p>
+              </div>
+            </div>
+
+            <div class="c-detail-item">
+              <i class="fa-solid fa-phone text-amber"></i>
+              <div>
+                <strong data-i18n="cPhoneTitle">Telefono & Prenotazioni:</strong>
+                <p><a href="tel:+390810331009" class="phone-link">+39 081 033 1009</a></p>
+              </div>
+            </div>
+
+            <div class="c-detail-item">
+              <i class="fa-solid fa-clock text-amber"></i>
+              <div>
+                <strong data-i18n="cHoursTitle">Orari di Apertura:</strong>
+                <p data-i18n="cHoursText">Lunedì – Domenica: 12:00 – 00:00 (Orario Continuato)</p>
+              </div>
+            </div>
+
+            <div class="c-detail-item">
+              <i class="fa-solid fa-euro-sign text-amber"></i>
+              <div>
+                <strong data-i18n="cPriceTitle">Fascia di Prezzo:</strong>
+                <p>€10–20 per persona</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-buttons">
+            <a href="https://maps.google.com/?q=Via+dei+Tribunali+38+Napoli" target="_blank" rel="noopener" class="btn btn-primary btn-glow">
+              <i class="fa-solid fa-map-location-dot"></i> <span data-i18n="btnDirections">Ottieni Indicazioni Navigatore</span>
+            </a>
+            <a href="tel:+390810331009" class="btn btn-secondary">
+              <i class="fa-solid fa-phone-volume"></i> <span data-i18n="btnCall">Chiama Ora</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Simulated Interactive Map Frame -->
+        <div class="map-card">
+          <div class="map-preview-overlay">
+            <div class="map-pin-badge">
+              <i class="fa-solid fa-pizza-slice text-amber"></i>
+              <div>
+                <strong>Pizzeria Antonio Sorbillo</strong>
+                <span>Via dei Tribunali, 38</span>
+              </div>
+            </div>
+          </div>
+          <iframe 
+            title="Google Map Pizzeria Antonio Sorbillo Via dei Tribunali"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3011.6669932174357!2d14.256257!3d40.851211!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x133b0845a70929bf%3A0x8bb6ff1f8b1c4365!2sVia%20dei%20Tribunali%2C%2038%2C%2080138%20Napoli%20NA%2C%20Italy!5e0!3m2!1sen!2s!4v1700000000000" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <a href="#" class="logo">
+          <i class="fa-solid fa-fire-flame-curved text-amber"></i>
+          <span class="logo-title">Pizzeria Antonio Sorbillo</span>
+        </a>
+        <p class="footer-desc" data-i18n="footerDesc">La vera pizza napoletana artigianale dal 1935 in Via dei Tribunali 38, Napoli.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="fCol1">Link Rapidi</h4>
+        <ul>
+          <li><a href="#menu" data-i18n="navMenu">Menù Pizze</a></li>
+          <li><a href="#booking" data-i18n="btnBookTable">Prenota Tavolo</a></li>
+          <li><a href="#story" data-i18n="navStory">La Nostra Storia</a></li>
+          <li><a href="#reviews" data-i18n="navReviews">Recensioni Google</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="fCol2">Certificazioni</h4>
+        <p>• Associazione Verace Pizza Napoletana</p>
+        <p>• Prodotto Tipico Campano DOP</p>
+        <p>• 100% Mozzarella di Bufala DOP</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container text-center">
+        <p>&copy; 2026 Pizzeria Antonio Sorbillo • Via dei Tribunali 38, 80138 Napoli. Tutti i diritti riservati.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Drawer -->
+  <div class="cart-drawer-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-basket-shopping text-amber"></i> <span data-i18n="cartTitle">Il Tuo Ordine</span></h3>
+      <button id="close-cart-btn" class="cart-close">&times;</button>
+    </div>
+
+    <div class="cart-items-container" id="cart-items-list">
+      <!-- Cart items loaded by JS -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-summary-line">
+        <span data-i18n="cartSubtotal">Subtotale:</span>
+        <strong id="cart-subtotal">€0.00</strong>
+      </div>
+      <div class="cart-summary-line">
+        <span>Servizio / Coperto:</span>
+        <strong class="text-green">€0.00 (Gratuito)</strong>
+      </div>
+      <div class="cart-summary-line total-line">
+        <span data-i18n="cartTotal">Totale:</span>
+        <strong id="cart-total-price">€0.00</strong>
+      </div>
+
+      <div class="order-type-selector">
+        <label><input type="radio" name="order-type" value="pickup" checked> <span data-i18n="ordPickup">Ritiro in Pizzeria (Takeaway)</span></label>
+        <label><input type="radio" name="order-type" value="table"> <span data-i18n="ordTable">Ordinazione al Tavolo</span></label>
+      </div>
+
+      <button id="checkout-btn" class="btn btn-primary btn-glow w-100">
+        <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btnCheckout">Invia Ordine</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Pizza Customization Modal -->
+  <div class="modal-backdrop" id="custom-modal-backdrop"></div>
+  <div class="modal" id="custom-modal">
+    <div class="modal-header">
+      <h3 id="modal-item-title">Personalizza la Tua Pizza</h3>
+      <button class="modal-close" id="close-custom-modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-pizza-preview">
+        <img id="modal-item-img" src="" alt="Pizza preview">
+        <div class="modal-pizza-details">
+          <p id="modal-item-desc"></p>
+          <span id="modal-item-price" class="modal-price-badge">€0.00</span>
+        </div>
+      </div>
+
+      <div class="custom-options-group">
+        <h4 data-i18n="optDough">1. Scegli l'Impasto</h4>
+        <label><input type="radio" name="dough" value="tradizionale" checked> Tradizionale Lievitato 24h</label>
+        <label><input type="radio" name="dough" value="integrale"> Farina Integrale Biologica (+€1.00)</label>
+        <label><input type="radio" name="dough" value="glutenfree"> Certificato Senza Glutine (+€2.00)</label>
+      </div>
+
+      <div class="custom-options-group">
+        <h4 data-i18n="optExtras">2. Aggiungi Extra DOP</h4>
+        <label><input type="checkbox" name="extra" value="bufala" data-price="2.50"> Doppia Mozzarella di Bufala DOP (+€2.50)</label>
+        <label><input type="checkbox" name="extra" value="friarielli" data-price="2.00"> Friarielli Napoletani (+€2.00)</label>
+        <label><input type="checkbox" name="extra" value="spicy-oil" data-price="0.50"> Olio Piccante al Peperoncino (+€0.50)</label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="modal-add-btn" class="btn btn-primary btn-glow w-100">
+        <i class="fa-solid fa-plus"></i> <span data-i18n="btnAddCustom">Aggiungi all'Ordine • €0.00</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PITCH MODE SALES DECK MODAL (For User Presenting to Antonio Sorbillo) -->
+  <div class="modal-backdrop" id="pitch-modal-backdrop"></div>
+  <div class="modal pitch-sales-modal" id="pitch-modal">
+    <div class="modal-header bg-gold">
+      <h3><i class="fa-solid fa-rocket"></i> Perché Questo Sito Farà Crescere la Pizzeria Antonio Sorbillo</h3>
+      <button class="modal-close" id="close-pitch-modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="pitch-pitch-grid">
+        <div class="pitch-card">
+          <div class="p-icon"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+          <h4>1. Azzera le Commissioni (0%)</h4>
+          <p>Risparmia il 15-20% speso su terze parti (Deliveroo/JustEat) grazie al modulo di prenotazione tavolo e ritiro da asporto diretto integrato.</p>
+        </div>
+
+        <div class="pitch-card">
+          <div class="p-icon"><i class="fa-solid fa-users"></i></div>
+          <h4>2. Salta la Fila in Via dei Tribunali</h4>
+          <p>I turisti in coda davanti al locale a Via dei Tribunali 38 possono scannerizzare un QR Code e ordinare direttamente dal telefono.</p>
+        </div>
+
+        <div class="pitch-card">
+          <div class="p-icon"><i class="fa-solid fa-language"></i></div>
+          <h4>3. Menu Multilingue Automatico</h4>
+          <p>Cambio lingua istantaneo (Italiano / Inglese) pensato per accogliere la clientela internazionale senza barriere linguistiche.</p>
+        </div>
+
+        <div class="pitch-card">
+          <div class="p-icon"><i class="fa-solid fa-star"></i></div>
+          <h4>4. Vetrina da 6,155+ Recensioni</h4>
+          <p>Metti in risalto il punteggio 4.8 su Google e TripAdvisor per convertire i passanti in clienti paganti.</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-gold w-100" id="pitch-modal-close-btn">
+        <i class="fa-solid fa-check"></i> Ho Capito - Ritorna al Sito Demo
+      </button>
+    </div>
+  </div>
+
+  <!-- Notification Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
